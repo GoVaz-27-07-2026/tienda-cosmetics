@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GoVaz Store | Fragancias & Perfumes Exclusivos</title>
+  
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Libreria html2pdf para la descarga de cotizaciones en PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root {
+      /* PALETA DE COLORES ELEGANTE: BEIGE, DORADO Y NEGRO */
+      --bg-cream: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-section: #EFEBE4;
+      --text-dark: #1A1A1A;
+      --text-muted: #666666;
+      --gold-primary: #D4AF37;
+      --gold-button: #D4AF37;
+      --gold-button-text: #1A1A1A;
+      --rose-accent: #B8860B;
+      --rose-light: #EFEBE4;
+      --border-color: #D4AF37;
+      --shadow-glow: 0 10px 30px rgba(212, 175, 55, 0.25);
+      --radius-sm: 12px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* PANTALLA DE CARGA BEIGE Y DORADO */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #F7F4EE;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.2) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(247, 244, 238, 0.95) 0%, #F7F4EE 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s ease;
+      overflow: hidden;
+      will-change: opacity, visibility;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-bg-waves {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(26, 26, 26, 0.15) 0%, transparent 50%);
+    }
+
+    .loader-bg-waves::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.12), transparent);
+      transform: skewY(-15deg);
+      animation: waveFloat 6s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes waveFloat {
+      0% { transform: translateY(-20px) skewY(-15deg); }
+      100% { transform: translateY(20px) skewY(-15deg); }
+    }
+
+    .loader-circle-wrapper {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .loader-ring-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top: 5px solid #D4AF37;
+      border-right: 4px solid #1A1A1A;
+      box-shadow: 
+        0 0 25px rgba(212, 175, 55, 0.4),
+        inset 0 0 15px rgba(212, 175, 55, 0.25);
+      animation: spinRing 1.8s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-sparkle-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #D4AF37;
+      border-radius: 50%;
+      box-shadow: 
+        0 0 15px 4px #D4AF37,
+        0 0 25px 8px #1A1A1A,
+        0 0 40px 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .loader-inner-circle {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, #FFFFFF 0%, #EFEBE4 100%);
+      border-radius: 50%;
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 
+        inset 0 0 20px rgba(212, 175, 55, 0.3),
+        0 0 20px rgba(212, 175, 55, 0.15);
+      z-index: 2;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .loader-icons-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .loader-icon-svg {
+      stroke: #D4AF37;
+      fill: none;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.4));
+    }
+
+    .loader-brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #1A1A1A;
+      line-height: 1.2;
+    }
+
+    .loader-brand-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #D4AF37;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+      line-height: 1.2;
+    }
+
+    .loader-divider-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+      margin-top: 10px;
+      box-shadow: 0 0 8px #D4AF37;
+    }
+
+    .loader-bottom-text {
+      margin-top: 35px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #D4AF37;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+      animation: pulseGlow 1.5s ease-in-out infinite alternate;
+      will-change: opacity, filter;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.6; filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3)); }
+      100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.9)); }
+    }
+
+    /* ENCABEZADO TRANSPARENTE Y SIN LÍNEA DE DIVISIÓN */
+    header {
+      background: transparent;
+      backdrop-filter: blur(10px);
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: none;
+      box-shadow: none;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+    }
+
+    .logo-container:hover {
+      transform: scale(1.03);
+    }
+
+    .logo-main {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: 3px;
+      color: var(--text-dark);
+      line-height: 1;
+      position: relative;
+    }
+
+    .logo-main .glow-text {
+      color: #D4AF37;
+      position: relative;
+      font-weight: 800;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .logo-main .sparkle {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      font-size: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .logo-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .sub-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sub-arrow-left, .sub-arrow-right {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .sub-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(212,175,55,0.1), rgba(212,175,55,0.9));
+    }
+
+    .sub-arrow-right .sub-line {
+      background: linear-gradient(90deg, rgba(212,175,55,0.9), rgba(212,175,55,0.1));
+    }
+
+    .sub-point {
+      width: 4px;
+      height: 4px;
+      background-color: var(--gold-primary);
+      transform: rotate(45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link.active, .nav-link:hover {
+      border-bottom-color: #D4AF37;
+      color: #D4AF37;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* BOTÓN HORIZONTAL Y DESTACADO PARA EL CARRITO DE COMPRAS */
+    .cart-btn-large {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #1A1A1A;
+      border: 1px solid #1A1A1A;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+      white-space: nowrap;
+    }
+
+    .cart-btn-large:hover {
+      background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+      color: #D4AF37;
+      border-color: #D4AF37;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .cart-btn-large:hover svg {
+      color: #D4AF37 !important;
+    }
+
+    .cart-btn-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-count {
+      background: #1A1A1A;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      font-size: 0.68rem;
+      font-weight: 800;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cart-badge-pill {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      background: #1A1A1A;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+    }
+
+    /* VISTAS */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #view-inicio {
+      background: linear-gradient(180deg, #EFEBE4 0%, #F7F4EE 100%);
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 60px 6%;
+      gap: 40px;
+      position: relative;
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .hero-title-top {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .hero-title-main {
+      font-family: 'Cinzel', serif;
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #1A1A1A;
+      text-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .hero-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: var(--gold-primary);
+      font-weight: 500;
+      line-height: 1;
+      margin-top: 5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title-underline {
+      width: 100%;
+      max-width: 340px;
+      height: 3px;
+      background: linear-gradient(90deg, #1A1A1A 0%, var(--gold-primary) 80%, transparent 100%);
+      margin-top: 8px;
+      border-radius: 3px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      padding: 13px 26px;
+      border-radius: 25px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      text-decoration: none;
+      will-change: transform, box-shadow;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #1A1A1A;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border: 2px solid #1A1A1A;
+      color: #1A1A1A;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      will-change: transform;
+    }
+
+    .btn-outline svg {
+      stroke: #1A1A1A;
+      transition: stroke 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      border-color: #D4AF37;
+      color: #1A1A1A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline:hover svg {
+      stroke: #1A1A1A;
+    }
+
+    .btn-outline:active {
+      transform: translateY(0);
+    }
+
+    .btn-full-width {
+      width: 100%;
+      max-width: 340px;
+      justify-content: center;
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #1A1A1A;
+      border: 1px solid #1A1A1A;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-full-width:hover {
+      background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+      color: #D4AF37;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-image-container img {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      border: none;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .hero-image-container:hover img {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .services-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 30px 6%;
+      gap: 20px;
+      border-top: 2px solid var(--border-color);
+      margin-top: 20px;
+      background: #FFFFFF;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      background: #F7F4EE;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .service-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .service-item i {
+      color: #D4AF37;
+    }
+
+    .service-item h5 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .service-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* VISTA PRODUCTOS */
+    .glow-container {
+      padding: 30px 5% 60px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .glow-banner-card {
+      background: linear-gradient(135deg, #EFEBE4 0%, #F7F4EE 100%);
+      background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.25) 0%, transparent 60%),
+                        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 40%);
+      border-radius: 30px;
+      border: 2px solid var(--border-color);
+      box-shadow: 
+        0 25px 60px -10px rgba(0, 0, 0, 0.1),
+        0 10px 25px -5px rgba(212, 175, 55, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      padding: 45px 55px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glow-banner-card:hover {
+      box-shadow: 
+        0 30px 70px -10px rgba(212, 175, 55, 0.3),
+        0 15px 30px -5px rgba(0, 0, 0, 0.2),
+        inset 0 1px 2px #FFFFFF;
+    }
+
+    /* DISEÑO RESTRUCTURADO CENTRADO Y LIMPIO PARA LA TARJETA PRINCIPAL */
+    .glow-centered-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glow-brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .glow-prod-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #1A1A1A;
+      letter-spacing: 2px;
+    }
+
+    .glow-prod-subbrand {
+      font-family: 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #D4AF37;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .glow-prod-center {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .glow-nav-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #D4AF37;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      color: #1A1A1A;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+      will-change: transform;
+    }
+
+    .glow-nav-arrow:hover {
+      background: #D4AF37;
+      color: #1A1A1A;
+      transform: scale(1.12);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+    }
+
+    .glow-nav-arrow:active {
+      transform: scale(0.95);
+    }
+
+    .glow-image-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      height: 700px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .glow-smoke-effect {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, rgba(239, 235, 228, 0.2) 60%, transparent 80%);
+      filter: blur(30px);
+      border-radius: 50%;
+      z-index: 1;
+      animation: auraGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes auraGlow {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .glow-image-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.18));
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease, opacity 0.3s ease;
+      will-change: transform, filter, opacity;
+    }
+
+    .glow-image-wrapper:hover img {
+      transform: translateY(-8px) scale(1.06);
+      filter: drop-shadow(0 28px 45px rgba(212, 175, 55, 0.45));
+    }
+
+    /* BARRA HORIZONTAL DE CATEGORÍAS */
+    .categories-bar-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: -10px 0 35px 0;
+      width: 100%;
+    }
+
+    .horizontal-category-menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 35px;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .cat-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--text-dark);
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      will-change: transform;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+      color: #D4AF37;
+      border-color: #D4AF37;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .cat-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Barra Inferior de Acción Centrada */
+    .glow-bottom-bar {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .glow-price-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1A1A1A;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+      line-height: 1;
+    }
+
+    .glow-action-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .glow-btn-black {
+      background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      padding: 13px 26px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      will-change: transform, box-shadow;
+    }
+
+    .glow-btn-black:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #1A1A1A;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .glow-btn-black:active {
+      transform: translateY(0);
+    }
+
+    .glow-btn-buy {
+      background: #FFFFFF;
+      border: 2px solid #D4AF37;
+      color: #1A1A1A;
+      padding: 13px 26px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
+      will-change: transform, box-shadow;
+    }
+
+    .glow-btn-buy:hover {
+      background: #D4AF37;
+      color: #1A1A1A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.4);
+    }
+
+    .glow-btn-buy:active {
+      transform: translateY(0);
+    }
+
+    .glow-detail-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 5px;
+    }
+
+    .glow-btn-detail {
+      background: #FFFFFF;
+      border: 2px solid #1A1A1A;
+      color: #1A1A1A;
+      padding: 10px 30px;
+      border-radius: 22px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      will-change: transform, box-shadow;
+    }
+
+    .glow-btn-detail:hover {
+      background: #1A1A1A;
+      color: #D4AF37;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .glow-btn-detail:active {
+      transform: translateY(0);
+    }
+
+    /* BARRA DE BÚSQUEDA GENERAL */
+    .search-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 35px 0 20px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 550px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      color: #D4AF37;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 20px 14px 50px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-color);
+      border-radius: 30px;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .search-input:focus {
+      border-color: #1A1A1A;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform, box-shadow;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(212, 175, 55, 0.15) 50%,
+        transparent 55%
+      );
+      transform: rotate(30deg) translateY(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .product-card:hover::before {
+      transform: rotate(30deg) translateY(100%);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow);
+      border-color: #1A1A1A;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #F7F4EE;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      color: var(--text-dark);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .fav-btn:active {
+      transform: scale(0.9);
+    }
+
+    .fav-btn.active {
+      color: #D4AF37;
+      background: #1A1A1A;
+      border-color: #D4AF37;
+    }
+
+    .fav-btn.active svg {
+      fill: #D4AF37;
+    }
+
+    .product-card-img {
+      width: 100%;
+      height: 175px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-card-img {
+      transform: scale(1.05);
+    }
+
+    .product-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: var(--text-dark);
+    }
+
+    .product-card-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-card-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1A1A1A;
+      margin-bottom: 12px;
+    }
+
+    .btn-add-cart {
+      background: #1A1A1A;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      padding: 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .btn-add-cart:hover {
+      background: #D4AF37;
+      color: #1A1A1A;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-add-cart:active {
+      transform: translateY(0);
+    }
+
+    /* MODALES */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+      padding: 20px;
+      will-change: opacity, visibility;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: #F7F4EE;
+      width: 100%;
+      max-width: 550px;
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 2px solid var(--border-color);
+      color: var(--text-dark);
+      transform: scale(0.92) translateY(15px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #1A1A1A;
+      border: 1px solid #D4AF37;
+      color: #D4AF37;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .close-modal:hover {
+      background: #D4AF37;
+      color: #1A1A1A;
+      transform: scale(1.1);
+    }
+
+    .close-modal:active {
+      transform: scale(0.92);
+    }
+
+    .modal-content-large {
+      background: #F7F4EE;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 25px;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--border-color);
+      color: var(--text-dark);
+      transform: scale(0.92) translateY(15px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .modal-overlay.active .modal-content-large {
+      transform: scale(1) translateY(0);
+    }
+
+    .p-breadcrumbs {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .p-detail-grid {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .p-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p-thumb-item {
+      width: 100%;
+      height: 70px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      background: #FFFFFF;
+      padding: 4px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .p-thumb-item:hover {
+      transform: scale(1.05);
+    }
+
+    .p-thumb-item.active {
+      border-color: #1A1A1A;
+      box-shadow: 0 0 0 1px #1A1A1A;
+    }
+
+    .p-main-img-wrap {
+      background: #FFFFFF;
+      border-radius: 12px;
+      position: relative;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+    }
+
+    .p-main-img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .p-main-img-wrap:hover .p-main-img {
+      transform: scale(1.06);
+    }
+
+    .p-fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #EFEBE4;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-fav-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .p-fav-btn.active {
+      color: #D4AF37;
+      background: #1A1A1A;
+      border-color: #D4AF37;
+    }
+
+    .p-fav-btn.active svg {
+      fill: #D4AF37;
+    }
+
+    .p-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .p-prices {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .p-current-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1A1A1A;
+    }
+
+    .p-old-price {
+      display: none;
+    }
+
+    .p-option-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .p-sizes {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .p-size-btn {
+      flex: 1;
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-size-btn:hover {
+      border-color: #1A1A1A;
+    }
+
+    .p-size-btn.active {
+      border-color: #D4AF37;
+      background: #1A1A1A;
+      color: #D4AF37;
+      font-weight: 800;
+    }
+
+    .p-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .p-qty-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      border-radius: 8px;
+    }
+
+    .p-qty-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: background 0.2s ease;
+    }
+
+    .p-qty-btn:hover {
+      background: rgba(212,175,55,0.2);
+    }
+
+    .p-qty-num {
+      padding: 0 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .p-stock {
+      font-size: 0.8rem;
+      color: #1A1A1A;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .p-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .p-btn-cart {
+      flex: 1;
+      background: #1A1A1A;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      padding: 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-btn-cart:hover {
+      background: #D4AF37;
+      color: #1A1A1A;
+    }
+
+    .p-btn-buy {
+      flex: 1;
+      background: transparent;
+      border: 2px solid #1A1A1A;
+      color: #1A1A1A;
+      padding: 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-btn-buy:hover {
+      background: #1A1A1A;
+      color: #D4AF37;
+    }
+
+    /* CARRITO MODAL Y FAVORITOS */
+    .cart-items-list {
+      max-height: 260px;
+      overflow-y: auto;
+      margin: 15px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.2s ease;
+    }
+
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .cart-item-price {
+      font-size: 0.82rem;
+      color: #1A1A1A;
+      font-weight: 800;
+    }
+
+    .cart-summary {
+      background: #FFFFFF;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      margin-top: 15px;
+      border: 2px solid var(--border-color);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    /* PIE DE PÁGINA CON ACCESO DISCRETO PARA EL JEFE Y LINK A INSTAGRAM */
+    footer {
+      background: #1A1A1A;
+      color: #F7F4EE;
+      padding: 40px 5% 20px;
+      margin-top: auto;
+      border-top: 2px solid var(--gold-primary);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .footer-instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #D4AF37;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-instagram-link:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      margin-top: 25px;
+      padding-top: 15px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-boss-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #888888;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s ease;
+      opacity: 0.6;
+    }
+
+    .footer-boss-btn:hover {
+      opacity: 1;
+      color: #D4AF37;
+      border-color: #D4AF37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 5%;
+      }
+
+      .hero-title-underline {
+        margin: 8px auto 0;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .btn-full-width {
+        max-width: 100%;
+      }
+
+      .hero-title-top {
+        font-size: 1.8rem;
+      }
+
+      .hero-title-main {
+        font-size: 2.8rem;
+      }
+
+      .hero-title-script {
+        font-size: 2.5rem;
+      }
+
+      .services-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .p-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .p-thumbs {
+        flex-direction: row;
+        order: 2;
+      }
+
+      .p-thumb-item {
+        width: 60px;
+      }
+
+      .p-main-img-wrap {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 12px 4%;
+      }
+
+      .logo-main {
+        font-size: 1.25rem;
+      }
+
+      .sub-text {
+        font-size: 0.5rem;
+        letter-spacing: 1.8px;
+      }
+
+      .nav-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        order: 3;
+        padding-bottom: 5px;
+        gap: 20px;
+      }
+
+      .nav-link {
+        font-size: 0.9rem;
+      }
+
+      .hero-title-top {
+        font-size: 1.4rem;
+      }
+
+      .hero-title-main {
+        font-size: 2.2rem;
+      }
+
+      .hero-title-script {
+        font-size: 2rem;
+      }
+
+      .services-bar {
+        grid-template-columns: 1fr;
+        padding: 20px 4%;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .product-card {
+        padding: 12px;
+      }
+
+      .product-card-img {
+        height: 110px;
+      }
+
+      .product-card-title {
+        font-size: 0.8rem;
+      }
+
+      .product-card-price {
+        font-size: 0.9rem;
+      }
+
+      .btn-add-cart {
+        font-size: 0.72rem;
+        padding: 7px 4px;
+      }
+
+      .modal-content {
+        padding: 18px;
+        max-width: 95%;
+      }
+
+      .glow-banner-card {
+        padding: 25px 15px;
+      }
+
+      .glow-prod-brand {
+        font-size: 1.6rem;
+      }
+
+      .glow-prod-subbrand {
+        font-size: 1.8rem;
+      }
+
+      .glow-price-tag {
+        font-size: 2.2rem;
+      }
+
+      .glow-prod-center {
+        gap: 10px;
+      }
+
+      .glow-nav-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      
+      .horizontal-category-menu {
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+        padding: 8px 12px;
+        width: 100%;
+      }
+      
+      .cat-btn {
+        padding: 6px 14px;
+        font-size: 0.8rem;
+      }
+
+      .cart-btn-large {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+      }
+
+      .cart-btn-text {
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #invoiceModal, #invoiceModal * {
+        visibility: visible;
+      }
+      #invoiceModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        background: white !important;
+      }
+      .modal-overlay {
+        backdrop-filter: none;
+        background: transparent;
+      }
+      .close-modal, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE CARGA CON TEMA DE FRAGANCIAS -->
+  <div id="preloader">
+    <div class="loader-bg-waves"></div>
+    
+    <div class="loader-circle-wrapper">
+      <div class="loader-ring-spinner">
+        <div class="loader-sparkle-dot"></div>
+      </div>
+      
+      <div class="loader-inner-circle">
+        <div class="loader-icons-group">
+          <!-- Ícono de Perfume Principal -->
+          <svg class="loader-icon-svg" width="38" height="38" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10" width="14" height="11" rx="3" />
+            <path d="M9 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+            <path d="M10 3h4v3h-4z" />
+            <path d="M3 5l1.5-1.5" />
+          </svg>
+        </div>
+
+        <div class="loader-brand-title">GoVaz Store</div>
+        <div class="loader-brand-sub"></div>
+        <div class="loader-divider-line"></div>
+      </div>
+    </div>
+
+    <div class="loader-bottom-text">CARGANDO FRAGANCIAS...</div>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="logo-container" onclick="showTab('inicio')">
+      <div class="logo-main">
+        GoVaz <span class="glow-text">Store<span class="sparkle">✦</span></span>
+      </div>
+      <div class="logo-sub">
+        <div class="sub-arrow-left">
+          <div class="sub-point"></div>
+          <div class="sub-line"></div>
+        </div>
+        <span class="sub-text">LOCIONES & PERFUMES DE LUJO</span>
+        <div class="sub-arrow-right">
+          <div class="sub-line"></div>
+          <div class="sub-point"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a class="nav-link active" id="link-inicio" onclick="showTab('inicio')">Inicio</a>
+      <a class="nav-link" id="link-productos" onclick="showTab('productos')">Catálogo de Lociones</a>
+    </nav>
+
+    <!-- Acciones del Encabezado -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <div class="nav-actions" id="headerActions" style="display: none;">
+        <button class="icon-btn" onclick="openFavoritesModal()" title="Favoritos">
+          <i data-lucide="heart" style="width:22px; color: #D4AF37;"></i>
+          <div class="badge-count" id="favCount">0</div>
+        </button>
+        
+        <!-- BOTÓN DE CARRITO HORIZONTAL MÁS GRANDE Y ELEGANTE -->
+        <button class="cart-btn-large" onclick="openCartModal()" title="Haz tu pedido y compra aquí">
+          <i data-lucide="shopping-bag" style="width:20px; color: #1A1A1A;"></i>
+          <span class="cart-btn-text">TU CARRITO DE COMPRAS</span>
+          <div class="badge-count cart-badge-pill" id="cartCount">0</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VISTA 1: INICIO -->
+  <div id="view-inicio" class="page-view active">
+    <section class="hero">
+      <div>
+        <!-- FRASE ELEGANTE Y ATRACTIVA DE BIENVENIDA -->
+        <div class="hero-title-group">
+          <div class="hero-title-top">DESCUBRE LA</div>
+          <div class="hero-title-main">ALTA PERFUMERÍA</div>
+          <div class="hero-title-script">Elegancia & Distinción</div>
+          <div class="hero-title-underline"></div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.98rem; font-weight: 600; line-height: 1.6; margin-bottom: 22px;">
+          Descubre las lociones y perfumes más deslumbrantes para hombres y mujeres.<br>Esencias perdurables, elegancia y distinción garantizada.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="showTab('productos')">
+            <i data-lucide="sparkles" style="width:18px;"></i> Ver Lociones
+          </button>
+          
+          <a class="btn-outline" href="https://wa.me/50236406319?text=Hola,%20quisiera%20más%20información%20sobre%20sus%20lociones%20y%20perfumes" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+              <path d="M9 10a0.5.5 0 0 0 1 0V9a0.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a0.5.5 0 0 0 0-1h-1a0.5.5 0 0 0 0 1"></path>
+            </svg>
+            WhatsApp
+          </a>
+
+          <!-- BOTÓN ACTUALIZADO A PRODUCTOS TECNOLOGICOS -->
+          <button class="btn-primary btn-full-width" onclick="openTechModal()">
+            <i data-lucide="award" style="width:18px;"></i> PRODUCTOS TECNOLOGICOS
+          </button>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <img src="imagenes/banner-principal.png" alt="Perfume Inicio">
+      </div>
+    </section>
+
+    <!-- BARRA DE SERVICIOS -->
+    <div class="services-bar">
+      <div class="service-item">
+        <i data-lucide="truck" style="width:24px;"></i>
+        <div>
+          <h5>Envíos Rápidos</h5>
+          <p>A todo el país</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <i data-lucide="shield-check" style="width:24px;"></i>
+        <div>
+          <h5>Fragancias 100% Originales</h5>
+          <p>Garantía de calidad</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <i data-lucide="award" style="width:24px;"></i>
+        <div>
+          <h5>Aromas Duraderos</h5>
+          <p>Fijación de larga duración</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <i data-lucide="headphones" style="width:24px;"></i>
+        <div>
+          <h5>Asesoría Personalizada</h5>
+          <p>Encuentra tu loción ideal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA 2: PRODUCTOS -->
+  <div id="view-productos" class="page-view">
+    <div class="glow-container">
+      
+      <!-- TARJETA DESTACADA PRINCIPAL -->
+      <div class="glow-banner-card">
+
+        <div class="glow-centered-layout">
+          
+          <!-- NOMBRE DEL PRODUCTO EN EL CENTRO -->
+          <div class="glow-brand-header">
+            <div class="glow-prod-brand" id="glowBrand">ESENCIA</div>
+            <div class="glow-prod-subbrand" id="glowSubBrand">V E R S A C E</div>
+          </div>
+
+          <!-- IMAGEN DEL PERFUME EN EL CENTRO CON FLECHAS Y EFECTO -->
+          <div class="glow-prod-center">
+            <button class="glow-nav-arrow" onclick="changeBannerProduct(-1)">
+              <i data-lucide="arrow-left" style="width:22px;"></i>
+            </button>
+
+            <div class="glow-image-wrapper">
+              <div class="glow-smoke-effect"></div>
+              <img id="glowMainImg" src="imagenes/versace.png" alt="V E R S A C E">
+            </div>
+
+            <button class="glow-nav-arrow" onclick="changeBannerProduct(1)">
+              <i data-lucide="arrow-right" style="width:22px;"></i>
+            </button>
+          </div>
+
+          <!-- SECCIÓN DE PRECIO Y BOTONES CENTRADOS -->
+          <div class="glow-bottom-bar">
+            <div class="glow-price-tag" id="glowPriceTag">Q 300.00</div>
+
+            <div class="glow-action-buttons">
+              <button class="glow-btn-black" id="glowCartBtn" onclick="buyNowBanner(1)">
+                <i data-lucide="credit-card" style="width:16px;"></i> COMPRAR AHORA
+              </button>
+              <button class="glow-btn-buy" id="glowBuyBtn" onclick="addToCart(1)">
+                <i data-lucide="shopping-bag" style="width:16px;"></i> AGREGAR AL CARRITO
+              </button>
+            </div>
+          </div>
+
+          <!-- FILA DEL BOTÓN DETALLE -->
+          <div class="glow-detail-row">
+            <button class="glow-btn-detail" id="glowDetailBtn" onclick="openDetailModal(productsList[currentBannerIndex].id)">
+              <i data-lucide="eye" style="width:15px;"></i> Detalle
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- BARRA DE BÚSQUEDA GENERAL -->
+      <div class="search-container">
+        <div class="search-box">
+          <div class="search-icon">
+            <i data-lucide="search" style="width:20px;"></i>
+          </div>
+          <input type="text" class="search-input" id="generalSearchInput" placeholder="Buscar lociones, perfumes, marcas, aromas..." oninput="handleSearch(this.value)">
+        </div>
+      </div>
+
+      <!-- BARRA HORIZONTAL DE CATEGORÍAS CENTRADA ABAJO DE LA BÚSQUEDA -->
+      <div class="categories-bar-wrapper">
+        <div class="horizontal-category-menu">
+          <button class="cat-btn active" onclick="selectCategory(this, 'todos')">TODOS</button>
+          <button class="cat-btn" onclick="selectCategory(this, 'Perfumes de Hombre')">PERFUMES DE HOMBRE</button>
+          <button class="cat-btn" onclick="selectCategory(this, 'Perfumes de Mujer')">PERFUMES DE MUJER</button>
+          <button class="cat-btn" onclick="selectCategory(this, 'Unisex')">UNISEX</button>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: var(--text-dark);">Colección de Lociones Destacadas</h3>
+      <div class="products-grid" id="productsContainer">
+        <!-- Generado con Javascript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: DETALLE DE PRODUCTO -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-content-large">
+      <button class="close-modal" onclick="closeModal('productModal')"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <div class="p-breadcrumbs" id="mBreadcrumbs">Inicio > Perfumes de Mujer > Lancôme La Vie Est Belle</div>
+
+      <div class="p-detail-grid">
+        <div class="p-thumbs">
+          <img id="mThumb1" src="" class="p-thumb-item active">
+          <img id="mThumb2" src="" class="p-thumb-item">
+          <img id="mThumb3" src="" class="p-thumb-item">
+          <img id="mThumb4" src="" class="p-thumb-item">
+        </div>
+
+        <div class="p-main-img-wrap">
+          <button class="p-fav-btn" id="modalFavBtn"><i data-lucide="heart" style="width:16px;"></i></button>
+          <img id="mImg" src="" class="p-main-img">
+        </div>
+
+        <div>
+          <h2 id="mTitle" class="p-title">Lancôme La Vie Est Belle</h2>
+
+          <div class="p-prices">
+            <span id="mPrice" class="p-current-price">Q 850.00</span>
+          </div>
+
+          <!-- DESCRIPCIÓN DEL PRODUCTO -->
+          <div class="p-option-title">Descripción del producto</div>
+          <p id="mDesc" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; font-weight: 500;"></p>
+
+          <div class="p-option-title">Cantidad</div>
+          <div class="p-qty-row">
+            <div class="p-qty-box">
+              <button class="p-qty-btn" onclick="changeQty(-1)">-</button>
+              <span class="p-qty-num" id="modalQty">1</span>
+              <button class="p-qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <div class="p-stock"><i data-lucide="check" style="width:14px;"></i> En stock disponible</div>
+          </div>
+
+          <div class="p-actions">
+            <button class="p-btn-cart" id="mAddBtn">
+              <i data-lucide="shopping-bag" style="width:16px;"></i> Agregar al carrito
+            </button>
+            <button class="p-btn-buy" onclick="buyNowFromModal()">Comprar ahora</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 30px; border-top: 2px solid var(--border-color); padding-top: 20px;">
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 15px;">OPINIONES Y VALORACIONES DE CLIENTES</h3>
+
+        <div style="background: #FFFFFF; border: 2px solid var(--border-color); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+          <p style="font-weight: 800; font-size: 0.88rem; color: var(--text-dark); margin-bottom: 8px;">Déjanos tu opinión sobre esta fragancia:</p>
+
+          <input type="text" id="commentAuthorName" placeholder="Tu nombre o usuario..." style="width: 100%; padding: 10px 12px; background: #F7F4EE; color: var(--text-dark); border: 2px solid var(--border-color); border-radius: 8px; font-size: 0.85rem; outline: none; margin-bottom: 10px; font-weight: 700; box-sizing: border-box;">
+
+          <div class="star-rating" style="color: var(--gold-primary); font-size: 1.3rem; margin-bottom: 10px; cursor: pointer;">
+            <span onclick="setRating(1)">★</span>
+            <span onclick="setRating(2)">★</span>
+            <span onclick="setRating(3)">★</span>
+            <span onclick="setRating(4)">★</span>
+            <span onclick="setRating(5)">★</span>
+          </div>
+
+          <textarea id="commentText" rows="3" placeholder="Cuéntanos tu experiencia con el aroma y fijación..." style="width: 100%; padding: 12px; background: #F7F4EE; color: var(--text-dark); border: 2px solid var(--border-color); border-radius: 8px; font-size: 0.85rem; outline: none; resize: vertical; box-sizing: border-box;"></textarea>
+
+          <div style="display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap;">
+            <label style="background: #EFEBE4; border: 1px dashed #D4AF37; color: #1A1A1A; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;">
+              <i data-lucide="camera" style="width:16px;"></i> Subir fotos de tu fragancia
+              <input type="file" id="commentImage" accept="image/*" multiple onchange="previewImages(event)" style="display: none;">
+            </label>
+            <button onclick="submitComment()" style="background: #1A1A1A; color: #D4AF37; border: 1px solid #D4AF37; padding: 9px 18px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer;">Publicar Comentario</button>
+          </div>
+
+          <div id="imagePreview" style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;"></div>
+        </div>
+
+        <div id="commentsList" style="display: flex; flex-direction: column; gap: 15px;">
+          <!-- Comentarios estáticos y dinámicos renderizados con JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL EXTERNO: PRODUCTOS TECNOLOGICOS -->
+  <div class="modal-overlay" id="techModal">
+    <div class="modal-content-large">
+      <button class="close-modal" onclick="closeModal('techModal')"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <div style="margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 15px;">
+        <h2 style="font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 10px;">
+          <i data-lucide="award" style="color: #D4AF37;"></i> PRODUCTOS TECNOLOGICOS
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600; margin-top: 5px;">Explora nuestros sets especiales y colecciones privadas de alta perfumería.</p>
+      </div>
+
+      <div class="products-grid" id="techProductsContainer">
+        <!-- Generado con Javascript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VENTANA DE CARRITO DE COMPRAS -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('cartModal')"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px; color: var(--text-dark);">
+        <i data-lucide="shopping-bag" style="color:#D4AF37;"></i> Tu Carrito de Compras
+      </h3>
+
+      <div id="cartItemsContainer" class="cart-items-list">
+        <!-- Lista de productos añadidos -->
+      </div>
+
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>Cantidad de lociones:</span>
+          <span id="cartTotalItems">0</span>
+        </div>
+        <div class="cart-summary-row" style="font-size:1.1rem; color:#1A1A1A; margin-top:8px;">
+          <span>Total a Pagar:</span>
+          <span id="cartTotalPrice">Q 0.00</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%; justify-content:center; margin-top:15px;" onclick="proceedToCheckout()">
+        Proceder al Pago
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE FAVORITOS -->
+  <div class="modal-overlay" id="favoritesModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('favoritesModal')"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px; color: var(--text-dark);">
+        <i data-lucide="heart" style="color:#D4AF37;"></i> Mis Perfumes Favoritos
+      </h3>
+
+      <div id="favItemsContainer" class="cart-items-list">
+        <!-- Lista de productos en favoritos -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: COTIZACIÓN DIGITAL -->
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal-content" id="invoicePDFContent" style="max-width: 600px; background: #FFFFFF; color: #111827; border-radius: 12px; padding: 30px;">
+      <button class="close-modal" onclick="closeModal('invoiceModal')" style="color: #111827; background: #E5E7EB;"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #E5E7EB; padding-bottom: 15px; margin-bottom: 20px;">
+        <div>
+          <h2 style="font-family: 'Cinzel', serif; font-size: 1.5rem; color: #1A1A1A; margin-bottom: 4px;">GoVaz Store</h2>
+          <p style="font-size: 0.8rem; color: #6B7280;">Venta de Lociones & Perfumes de Lujo</p>
+          <p style="font-size: 0.8rem; color: #6B7280;">Guatemala</p>
+        </div>
+        <div style="text-align: right;">
+          <span style="background: #F7F4EE; color: #1A1A1A; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; border: 1px solid #D4AF37; text-transform: uppercase;">COTIZACIÓN DE LOCIONES</span>
+          <p style="font-size: 0.85rem; font-weight: 800; color: #111827; margin-top: 8px;" id="invNumber">No. COT-0000</p>
+          <p style="font-size: 0.75rem; color: #6B7280;" id="invDate">Fecha: --/--/----</p>
+        </div>
+      </div>
+
+      <!-- Campo del Nombre del Cliente -->
+      <div style="margin-bottom: 20px; padding: 12px; background: #F9FAFB; border-radius: 8px; border: 1px solid #E5E7EB;">
+        <label for="clientNameInput" style="display: block; font-size: 0.8rem; font-weight: 700; color: #374151; margin-bottom: 4px;">Cliente:</label>
+        <input type="text" id="clientNameInput" placeholder="Ingrese el nombre del cliente" style="width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 0.85rem; outline: none; box-sizing: border-box;" oninput="updateClientName(this.value)">
+      </div>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px;">
+        <thead>
+          <tr style="border-bottom: 2px solid #E5E7EB; text-align: left; color: #374151;">
+            <th style="padding: 8px 0;">Cant.</th>
+            <th style="padding: 8px 0;">Perfume / Loción</th>
+            <th style="padding: 8px 0; text-align: right;">Precio U.</th>
+            <th style="padding: 8px 0; text-align: right;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceItemsTable">
+          <!-- Generado dinámicamente -->
+        </tbody>
+      </table>
+
+      <div style="border-top: 2px solid #E5E7EB; padding-top: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 0.9rem; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; width: 220px; font-weight: 800; font-size: 1.1rem; color: #111827;">
+          <span>Total a Pagar:</span>
+          <span id="invTotalAmount">Q0.00</span>
+        </div>
+      </div>
+
+      <div class="no-print" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+        <button onclick="downloadPDFCurrent()" style="flex: 1; background: #1A1A1A; color: #D4AF37; border: 1px solid #D4AF37; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <i data-lucide="download" style="width:16px;"></i> DESCARGAR PDF
+        </button>
+        <button onclick="window.print()" style="flex: 1; background: #E5E7EB; color: #111827; border: none; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <i data-lucide="printer" style="width:16px;"></i> IMPRIMIR
+        </button>
+        <button onclick="sendInvoiceToWhatsApp()" style="flex: 2; background: #1A1A1A; color: #D4AF37; border: 1px solid #D4AF37; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <i data-lucide="send" style="width:16px;"></i> Confirmar por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EXCLUSIVO: HISTORIAL DE COTIZACIONES (SOLO JEFE) -->
+  <div class="modal-overlay" id="adminHistoryModal">
+    <div class="modal-content" style="max-width: 800px; background: #FFFFFF; color: var(--text-dark); border-radius: 12px; padding: 25px;">
+      <button class="close-modal" onclick="closeModal('adminHistoryModal')"><i data-lucide="x" style="width:16px;"></i></button>
+      
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--border-color); padding-bottom: 12px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+          <i data-lucide="shield" style="color: #D4AF37;"></i> Historial Exclusivo de Compras y Pedidos (Jefe)
+        </h3>
+        <button onclick="clearHistory()" style="background: #1A1A1A; color: #D4AF37; border: 1px solid #D4AF37; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; cursor: pointer;">
+          Limpiar Historial
+        </button>
+      </div>
+
+      <div id="adminHistoryContainer" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA (FOOTER) CON ENLACE A INSTAGRAM -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h4 style="font-family:'Cinzel', serif; color:#D4AF37; margin-bottom: 5px;">GoVaz Store</h4>
+        <p style="font-size:0.8rem; color:#A0A0A0;">Alta perfumería & lociones exclusivas.</p>
+      </div>
+      <div id="footerContactSection">
+        <a href="https://www.instagram.com/govaz_store?igsh=cjFpOHJ2d3BxM2R3" target="_blank" rel="noopener noreferrer" class="footer-instagram-link">
+          <i data-lucide="instagram" style="width:20px;"></i> Instagram: @govaz_store
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>&copy; 2026 GoVaz Store. Todos los derechos reservados.</span>
+      <!-- BOTÓN COLOCADO HASTA ABAJO POCO VISIBLE -->
+      <button class="footer-boss-btn" onclick="openAdminModal()" title="Acceso al Panel Privado del Jefe">
+        <i data-lucide="key" style="width:12px;"></i> PANEL JEFE
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // PIN DE ACCESO EXCLUSIVO PARA EL JEFE
+    const ADMIN_PIN = "admin123";
+
+    // CATÁLOGO DE PRODUCTOS EXCLUSIVO DE LOCIONES Y PERFUMES
+    const productsList = [
+      {
+        id: 1,
+        title: "V E R S A C E",
+        brand: "ESENCIA",
+        subbrand: "V E R S A C E",
+        sub: "Contenido neto 100ml",
+        price: 300,
+        priceStr: "Q 300.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/versace.png",
+        desc: "Replicas Originales, Aroma Fresco, especiado, citrico, aromatico, avainillado y verde."
+      },
+      {
+        id: 2,
+        title: "Diesel Plus Plus",
+        brand: "ESENCIA",
+        subbrand: "Diesel Plus Plus",
+        sub: "Contenido neto 100ml",
+        price: 200,
+        priceStr: "Q 200.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/diesel plus plus.png",
+        desc: "Replicas Originales, Cálido Especiado, Cítrico, Aromático, Atlacado y Amaderado."
+      },
+      {
+        id: 3,
+        title: "Acqua Di Gio",
+        brand: "ESENCIA",
+        subbrand: "Acqua Di Gio",
+        sub: "Contenido neto 100ml",
+        price: 350,
+        priceStr: "Q 350.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/acqua di gio.png",
+        desc: "Replicas Originales, Aroma Marino, Cítrico, Salado, Pachulí, Amaderado, Floral Amarillo, Acuático y Ambar."
+      },
+      {
+        id: 4,
+        title: "Hugo Boss 98",
+        brand: "ESENCIA",
+        subbrand: "Hugo Boss 98",
+        sub: "Contenido neto 100ml",
+        price: 250,
+        priceStr: "Q 250.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/hugo boss.png",
+        desc: "Una mezcla audaz y sofisticada con acordes dulces de jazmín y cacao."
+      },
+      {
+        id: 5,
+        title: "Carolina Herrera - Good Girl",
+        brand: "ESENCIA",
+        subbrand: "Carolina Herrera - Good Girl",
+        sub: "Contenido neto 100ml",
+        price: 1150,
+        priceStr: "Q1150.00",
+        category: "Perfumes de Mujer",
+        img: "imagenes/good girl.png",
+        desc: "Una fragancia rica, sensual y misteriosa diseñada para hombres y mujeres por igual."
+      },
+      {
+        id: 6,
+        title: "Invictus Victory - Rabanne",
+        brand: "ESENCIA",
+        subbrand: "Invictus Victory - Rabanne",
+        sub: "Contenido neto 100ml",
+        price: 1450,
+        priceStr: "Q1450.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/invictus victory.png",
+        desc: "Celebración de fuerza y éxito con notas frutales y ahumadas insuperables."
+        },
+        {
+        id: 7,
+        title: "VALENTINO",
+        brand: "ESENCIA",
+        subbrand: "Invictus Victory - Rabanne",
+        sub: "Contenido neto 100ml",
+        price: 1450,
+        priceStr: "Q1450.00",
+        category: "Perfumes de Hombre",
+        img: "imagenes/invictus victory.png",
+        desc: "Celebración de fuerza y éxito con notas frutales y ahumadas insuperables."
+      }
+    ];
+
+    // PRODUCTOS DE LA VENTANA EXTERNA DE PRODUCTOS TECNOLOGICOS
+    const techProductsList = [
+      {
+        id: 101,
+        title: "Kit VIP Gold Fragrances",
+        sub: "Incluye 3 Perfumes de Colección 30ml",
+        price: 550.00,
+        priceStr: "Q550.00",
+        img: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: 102,
+        title: "Set Loción + Crema Corporal Glow",
+        sub: "Aroma Floral Silvestre Larga Duración",
+        price: 320.00,
+        priceStr: "Q320.00",
+        img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: 103,
+        title: "Caja de Regalo Perfume Royale",
+        sub: "Presentación Elegante en Terciopelo",
+        price: 480.00,
+        priceStr: "Q480.00",
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+
+    let cart = [];
+    let favorites = [];
+    let currentModalQty = 1;
+    let selectedRating = 5;
+    let currentInvoiceData = null;
+    let currentBannerIndex = 0;
+    let currentProductId = 1;
+    let currentTab = 'inicio';
+
+    window.addEventListener('load', () => {
+      history.replaceState({ modalOpen: null, tab: 'inicio' }, '');
+
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 1500);
+      renderProducts(productsList);
+      updateBanner(0);
+      showTab('inicio', false);
+    });
+
+    window.addEventListener('popstate', (e) => {
+      const activeModal = document.querySelector('.modal-overlay.active');
+      if (activeModal) {
+        activeModal.classList.remove('active');
+        return;
+      }
+      const targetTab = (e.state && e.state.tab) ? e.state.tab : 'inicio';
+      showTab(targetTab, false);
+    });
+
+    function openModalWithHistory(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      history.pushState({ modalOpen: modalId, tab: currentTab }, '');
+    }
+
+    function renderProducts(items) {
+      const container = document.getElementById('productsContainer');
+      if (items.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted); font-weight: 700; padding:30px;">No se encontraron lociones que coincidan con la búsqueda.</p>`;
+        return;
+      }
+      container.innerHTML = items.map(p => {
+        const isFav = favorites.includes(p.id);
+        return `
+          <div class="product-card">
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, ${p.id})">
+              <i data-lucide="heart" style="width:14px;"></i>
+            </button>
+            <img src="${p.img}" class="product-card-img" alt="${p.title}" onclick="openDetailModal(${p.id})">
+            <div class="product-card-title">${p.title}</div>
+            <div class="product-card-sub">${p.sub}</div>
+            <div class="product-card-price">${p.priceStr}</div>
+            <button class="btn-add-cart" onclick="addToCart(${p.id})">
+              <i data-lucide="shopping-bag" style="width:14px;"></i> Agregar al carrito
+            </button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openTechModal() {
+      const container = document.getElementById('techProductsContainer');
+      container.innerHTML = techProductsList.map(p => `
+        <div class="product-card">
+          <img src="${p.img}" class="product-card-img" alt="${p.title}">
+          <div class="product-card-title">${p.title}</div>
+          <div class="product-card-sub">${p.sub}</div>
+          <div class="product-card-price">${p.priceStr}</div>
+          <button class="btn-add-cart" onclick="addTechToCart(${p.id})">
+            <i data-lucide="shopping-bag" style="width:14px;"></i> Agregar al carrito
+          </button>
+        </div>
+      `).join('');
+      openModalWithHistory('techModal');
+      lucide.createIcons();
+    }
+
+    function addTechToCart(id) {
+      const p = techProductsList.find(item => item.id === id);
+      if (p) {
+        cart.push(p);
+        updateCartUI();
+      }
+    }
+
+    function buyNowBanner(id) {
+      addToCart(id);
+      openCartModal();
+    }
+
+    function buyNowFromModal() {
+      for (let i = 0; i < currentModalQty; i++) {
+        addToCart(currentProductId);
+      }
+      closeModal('productModal');
+      openCartModal();
+    }
+
+    function changeBannerProduct(direction) {
+      const imgElem = document.getElementById('glowMainImg');
+      if (imgElem) imgElem.style.opacity = '0';
+
+      setTimeout(() => {
+        currentBannerIndex = (currentBannerIndex + direction + productsList.length) % productsList.length;
+        const prod = productsList[currentBannerIndex];
+        
+        document.getElementById('glowBrand').innerText = prod.brand;
+        document.getElementById('glowSubBrand').innerText = prod.subbrand;
+        document.getElementById('glowMainImg').src = prod.img;
+        document.getElementById('glowPriceTag').innerText = prod.priceStr;
+
+        const glowCartBtn = document.getElementById('glowCartBtn');
+        if(glowCartBtn) glowCartBtn.onclick = () => buyNowBanner(prod.id);
+
+        const glowBuyBtn = document.getElementById('glowBuyBtn');
+        if(glowBuyBtn) glowBuyBtn.onclick = () => addToCart(prod.id);
+
+        const glowDetailBtn = document.getElementById('glowDetailBtn');
+        if(glowDetailBtn) glowDetailBtn.onclick = () => openDetailModal(prod.id);
+
+        lucide.createIcons();
+        if (imgElem) imgElem.style.opacity = '1';
+      }, 150);
+    }
+
+    function handleSearch(query) {
+      const term = query.toLowerCase().trim();
+      const filtered = productsList.filter(p => 
+        p.title.toLowerCase().includes(term) ||
+        p.sub.toLowerCase().includes(term) ||
+        p.category.toLowerCase().includes(term) ||
+        p.desc.toLowerCase().includes(term)
+      );
+      renderProducts(filtered);
+    }
+
+    function toggleFavorite(event, id) {
+      if (event) event.stopPropagation();
+      const index = favorites.indexOf(id);
+      if (index === -1) {
+        favorites.push(id);
+      } else {
+        favorites.splice(index, 1);
+      }
+      updateFavoritesUI();
+      const modalFavBtn = document.getElementById('modalFavBtn');
+      if (modalFavBtn && modalFavBtn.dataset.id == id) {
+        if (favorites.includes(id)) {
+          modalFavBtn.classList.add('active');
+        } else {
+          modalFavBtn.classList.remove('active');
+        }
+      }
+      renderProducts(productsList);
+    }
+
+    function updateFavoritesUI() {
+      const count = favorites.length;
+      document.getElementById('favCount').innerText = count;
+
+      const container = document.getElementById('favItemsContainer');
+      if (!container) return;
+
+      if (count === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-weight:700; padding:20px; font-size:0.85rem;">No tienes lociones guardadas en favoritos.</p>`;
+      } else {
+        const favProducts = productsList.filter(p => favorites.includes(p.id));
+        container.innerHTML = favProducts.map(item => `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">${item.priceStr}</div>
+            </div>
+            <button class="btn-primary" style="padding: 6px 10px; font-size: 0.75rem; margin-right: 8px;" onclick="addToCart(${item.id})">
+              <i data-lucide="shopping-bag" style="width:12px;"></i> Agregar
+            </button>
+            <button onclick="toggleFavorite(null, ${item.id})" style="background:none; border:none; color:#1A1A1A; cursor:pointer;">
+              <i data-lucide="trash-2" style="width:16px;"></i>
+            </button>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+    }
+
+    function openFavoritesModal() {
+      updateFavoritesUI();
+      openModalWithHistory('favoritesModal');
+    }
+
+    function selectCategory(btnElement, cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      
+      if (cat === 'todos') {
+        renderProducts(productsList);
+      } else {
+        const filtered = productsList.filter(p => p.category.toLowerCase() === cat.toLowerCase());
+        renderProducts(filtered);
+      }
+    }
+
+    function addToCart(id) {
+      let prod = productsList.find(p => p.id === id);
+      if (!prod) {
+        prod = techProductsList.find(p => p.id === id);
+      }
+      if (prod) {
+        cart.push(prod);
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      document.getElementById('headerActions').style.display = 'flex';
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-weight: 700; padding:20px;">Tu carrito de lociones está vacío.</p>`;
+        document.getElementById('cartTotalItems').innerText = '0';
+        document.getElementById('cartTotalPrice').innerText = 'Q0.00';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, index) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">${item.priceStr}</div>
+            </div>
+            <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#1A1A1A; cursor:pointer;">
+              <i data-lucide="trash-2" style="width:16px;"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalItems').innerText = cart.length;
+      document.getElementById('cartTotalPrice').innerText = `Q${total.toFixed(2)}`;
+      lucide.createIcons();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      openModalWithHistory('cartModal');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function showTab(tabName, pushState = true) {
+      currentTab = tabName;
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+      const footerContact = document.getElementById('footerContactSection');
+
+      if (tabName === 'inicio') {
+        document.getElementById('view-inicio').classList.add('active');
+        document.getElementById('link-inicio').classList.add('active');
+        if (footerContact) footerContact.style.display = 'block';
+      } else {
+        document.getElementById('view-productos').classList.add('active');
+        document.getElementById('link-productos').classList.add('active');
+        if (footerContact) footerContact.style.display = 'none';
+      }
+
+      if (pushState) {
+        history.pushState({ modalOpen: null, tab: tabName }, '');
+      }
+    }
+
+    function openDetailModal(id) {
+      const p = productsList.find(item => item.id === id);
+      if (!p) return;
+
+      currentProductId = id;
+
+      document.getElementById('mBreadcrumbs').innerText = `Inicio > ${p.category} > ${p.title}`;
+      document.getElementById('mTitle').innerText = p.title;
+      document.getElementById('mPrice').innerText = p.priceStr;
+      
+      const mDescElem = document.getElementById('mDesc');
+      if (mDescElem) {
+        mDescElem.innerText = p.desc || "Descripción no disponible.";
+      }
+
+      document.getElementById('mImg').src = p.img;
+      document.getElementById('mThumb1').src = p.img;
+      document.getElementById('mThumb2').src = p.img;
+      document.getElementById('mThumb3').src = p.img;
+      document.getElementById('mThumb4').src = p.img;
+
+      const modalFavBtn = document.getElementById('modalFavBtn');
+      modalFavBtn.dataset.id = p.id;
+      if (favorites.includes(p.id)) {
+        modalFavBtn.classList.add('active');
+      } else {
+        modalFavBtn.classList.remove('active');
+      }
+      modalFavBtn.onclick = (e) => toggleFavorite(e, p.id);
+
+      document.getElementById('mAddBtn').onclick = () => {
+        for (let i = 0; i < currentModalQty; i++) {
+          addToCart(p.id);
+        }
+        closeModal('productModal');
+        openCartModal();
+      };
+
+      currentModalQty = 1;
+      document.getElementById('modalQty').innerText = currentModalQty;
+      
+      loadComments(id);
+      openModalWithHistory('productModal');
+      lucide.createIcons();
+    }
+
+    function changeQty(val) {
+      currentModalQty += val;
+      if (currentModalQty < 1) currentModalQty = 1;
+      document.getElementById('modalQty').innerText = currentModalQty;
+    }
+
+    function setRating(r) {
+      selectedRating = r;
+      const stars = document.querySelectorAll('.star-rating span');
+      stars.forEach((s, idx) => {
+        s.style.color = idx < r ? 'var(--gold-primary)' : '#CCC';
+      });
+    }
+
+    function previewImages(e) {
+      const preview = document.getElementById('imagePreview');
+      preview.innerHTML = '';
+      const files = e.target.files;
+      for (let f of files) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        img.style.width = '50px';
+        img.style.height = '50px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '6px';
+        img.style.border = '1px solid var(--border-color)';
+        preview.appendChild(img);
+      }
+    }
+
+    function loadComments(productId) {
+      const list = document.getElementById('commentsList');
+      const storedKey = 'comments_product_' + productId;
+      const savedComments = JSON.parse(localStorage.getItem(storedKey) || '[]');
+
+      let defaultHtml = `
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); padding: 15px; border-radius: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-weight: 800; font-size: 0.88rem; color: var(--text-dark);">Cliente Verificado</span>
+            <span style="color: var(--gold-primary); font-size: 0.85rem;">★★★★★</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">¡Increíble fijación! La loción dura todo el día y el aroma es 100% original. Excelente servicio de envío.</p>
+        </div>
+      `;
+
+      let userCommentsHtml = savedComments.map(c => `
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); padding: 15px; border-radius: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-weight: 800; font-size: 0.88rem; color: var(--text-dark);">${c.author}</span>
+            <span style="color: var(--gold-primary); font-size: 0.85rem;">${c.stars}</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">${c.text}</p>
+        </div>
+      `).join('');
+
+      list.innerHTML = userCommentsHtml + defaultHtml;
+    }
+
+    function submitComment() {
+      const author = document.getElementById('commentAuthorName').value.trim() || 'Cliente Verificado';
+      const text = document.getElementById('commentText').value.trim();
+
+      if (!text) {
+        alert('Por favor escribe un comentario.');
+        return;
+      }
+
+      const starsStr = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+      const newCommentData = {
+        author: author,
+        text: text,
+        stars: starsStr,
+        date: new Date().toISOString()
+      };
+
+      const storedKey = 'comments_product_' + currentProductId;
+      const existingComments = JSON.parse(localStorage.getItem(storedKey) || '[]');
+      existingComments.unshift(newCommentData);
+      localStorage.setItem(storedKey, JSON.stringify(existingComments));
+
+      loadComments(currentProductId);
+
+      document.getElementById('commentText').value = '';
+      document.getElementById('commentAuthorName').value = '';
+      document.getElementById('imagePreview').innerHTML = '';
+      alert('¡Comentario publicado con éxito!');
+    }
+
+    /* PROCESAMIENTO DE COTIZACIÓN Y COMPRA CON GUARDADO EN HISTORIAL */
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      closeModal('cartModal');
+
+      // Agrupar ítems repetidos
+      const summaryMap = {};
+      cart.forEach(item => {
+        if (!summaryMap[item.id]) {
+          summaryMap[item.id] = { ...item, qty: 0 };
+        }
+        summaryMap[item.id].qty += 1;
+      });
+
+      const groupedItems = Object.values(summaryMap);
+      let grandTotal = 0;
+
+      const tableBody = document.getElementById('invoiceItemsTable');
+      tableBody.innerHTML = groupedItems.map(item => {
+        const subtotal = item.price * item.qty;
+        grandTotal += subtotal;
+        return `
+          <tr style="border-bottom: 1px solid #E5E7EB; color: #4B5563;">
+            <td style="padding: 8px 0; font-weight: 700;">${item.qty}x</td>
+            <td style="padding: 8px 0; font-weight: 600;">${item.title}</td>
+            <td style="padding: 8px 0; text-align: right;">Q${item.price.toFixed(2)}</td>
+            <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #111827;">Q${subtotal.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const invNumber = 'COT-' + Math.floor(1000 + Math.random() * 9000);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+      document.getElementById('invNumber').innerText = `No. ${invNumber}`;
+      document.getElementById('invDate').innerText = `Fecha: ${dateStr}`;
+      document.getElementById('invTotalAmount').innerText = `Q${grandTotal.toFixed(2)}`;
+      document.getElementById('clientNameInput').value = '';
+
+      currentInvoiceData = {
+        number: invNumber,
+        date: dateStr,
+        client: 'Cliente General',
+        items: groupedItems,
+        total: grandTotal
+      };
+
+      // Guardar en el historial
+      const history = JSON.parse(localStorage.getItem('admin_quotes_history') || '[]');
+      history.unshift(currentInvoiceData);
+      localStorage.setItem('admin_quotes_history', JSON.stringify(history));
+
+      openModalWithHistory('invoiceModal');
+    }
+
+    function updateClientName(val) {
+      if (currentInvoiceData) {
+        currentInvoiceData.client = val.trim() || 'Cliente General';
+      }
+    }
+
+    function downloadPDFCurrent() {
+      const element = document.getElementById('invoicePDFContent');
+      const opt = {
+        margin:       10,
+        filename:     `${currentInvoiceData ? currentInvoiceData.number : 'Cotizacion'}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function sendInvoiceToWhatsApp() {
+      if (!currentInvoiceData) return;
+
+      let msg = `*GoVaz Store - COTIZACIÓN DE LOCIONES*\n`;
+      msg += `*No. Cotización:* ${currentInvoiceData.number}\n`;
+      msg += `*Fecha:* ${currentInvoiceData.date}\n`;
+      msg += `*Cliente:* ${currentInvoiceData.client}\n\n`;
+      msg += `*DETALLE DEL PEDIDO:*\n`;
+
+      currentInvoiceData.items.forEach(i => {
+        msg += `• ${i.qty}x ${i.title} - Q${(i.price * i.qty).toFixed(2)}\n`;
+      });
+
+      msg += `\n*TOTAL A PAGAR:* Q${currentInvoiceData.total.toFixed(2)}\n\n`;
+      msg += `Hola, me gustaría confirmar este pedido. ¿Cuáles son los pasos para la entrega?`;
+
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/50236406319?text=${encoded}`, '_blank');
+    }
+
+    /* ACCESO ADMIN / JEFE */
+    function openAdminModal() {
+      const enteredPin = prompt("Ingrese la Clave Privada de Administrador:");
+      if (enteredPin === ADMIN_PIN) {
+        loadAdminHistory();
+        openModalWithHistory('adminHistoryModal');
+      } else if (enteredPin !== null) {
+        alert("Clave incorrecta. Acceso denegado.");
+      }
+    }
+
+    function loadAdminHistory() {
+      const history = JSON.parse(localStorage.getItem('admin_quotes_history') || '[]');
+      const container = document.getElementById('adminHistoryContainer');
+
+      if (history.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-weight:700; padding:20px;">No hay registro de cotizaciones o pedidos previos.</p>`;
+        return;
+      }
+
+      container.innerHTML = history.map(q => `
+        <div style="background: #F7F4EE; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; font-size: 0.88rem;">
+            <span>${q.number} - ${q.client}</span>
+            <span style="color: #D4AF37;">Q${q.total.toFixed(2)}</span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;">Fecha: ${q.date}</div>
+          <div style="font-size: 0.8rem; color: var(--text-dark);">
+            ${q.items.map(i => `${i.qty}x ${i.title}`).join(', ')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearHistory() {
+      if (confirm("¿Está seguro de borrar todo el historial de pedidos?")) {
+        localStorage.removeItem('admin_quotes_history');
+        loadAdminHistory();
+      }
+    }
+  </script>
+</body>
+</html>
